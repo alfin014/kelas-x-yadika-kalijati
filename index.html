@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Kelas X | SMK Yadika Kalijati</title>
+    <script language="JavaScript">alert(" Welcom To Class X | SMK YADIKA KALIJATI ");</script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        /* ---------- Base (UNCHANGED visual) ---------- */
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0f1c;
+            color: #e0e0e0;
+            font-size: 18px;
+            padding-bottom: 140px; /* space for mobile if needed */
+        }
+        header {
+            background: rgba(10,15,28,0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,255,255,0.2);
+            position: fixed; width: 100%; top: 0; z-index: 100;
+            border-bottom: 1px solid rgba(0,255,255,0.3);
+        }
+        nav { display:flex; justify-content:space-between; align-items:center; padding:1.2rem 6%; }
+        .logo { font-size:2rem; font-weight:700; color:#00ffff; text-shadow:0 0 10px #00ffff,0 0 20px #00ffff; }
+        .logo span { color:#ffeb3b; text-shadow:0 0 10px #ffeb3b,0 0 20px #ffeb3b; }
+        .nav-links { display:flex; list-style:none; }
+        .nav-links li { margin-left:2rem; }
+        .nav-links a { text-decoration:none; color:#e0e0e0; font-weight:600; transition:0.3s; font-size:1.05rem; }
+        .nav-links a:hover { color:#00ffff; text-shadow:0 0 8px #00ffff; }
+
+        .hero {
+            height:100vh;
+            background: radial-gradient(circle at top left, #00111a, #000);
+            display:flex; justify-content:center; align-items:center; color:white; text-align:center; padding-top:80px;
+        }
+        .hero-text h2 { font-size:3.2rem; margin-bottom:1.2rem; text-shadow:0 0 10px #00ffff,0 0 30px #007bff; }
+        .hero-text span { color:#ffeb3b; text-shadow:0 0 10px #ffeb3b,0 0 30px #ffeb3b; }
+        .hero-text p { margin-bottom:2rem; font-size:1.3rem; color:#ccc; }
+        .hero-text button {
+            padding:15px 40px; font-size:1.2rem; border:none; border-radius:30px; background:#00ffff; color:#000; font-weight:600; cursor:pointer; box-shadow:0 0 15px #00ffff; transition:0.3s;
+        }
+        .hero-text button:hover { background:#ffeb3b; box-shadow:0 0 25px #ffeb3b; }
+
+        .about, .projects, .gallery, .contact { padding:100px 12%; text-align:center; }
+        .about h2, .projects h2, .gallery h2, .contact h2 {
+            color:#00ffff; text-shadow:0 0 15px #00ffff; margin-bottom:25px; font-size:2.2rem;
+        }
+        .about p { max-width:900px; margin:20px auto; line-height:1.9; color:#ccc; font-size:1.1rem; }
+
+        .class-logo {
+            width:220px; height:220px; border-radius:50%; margin:25px auto; display:block;
+            border:4px solid rgba(0,255,255,0.7);
+            box-shadow:0 0 30px rgba(0,255,255,0.6),0 0 60px rgba(255,235,59,0.4);
+            object-fit:cover; transition:0.3s;
+        }
+        .class-logo:hover { transform:scale(1.08); box-shadow:0 0 45px rgba(255,235,59,0.8); }
+
+        .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; margin-top:50px; }
+        .project-card { background:#111827; border:1px solid rgba(0,255,255,0.2); border-radius:18px; box-shadow:0 0 25px rgba(0,255,255,0.15); overflow:hidden; transition:transform .4s, box-shadow .4s; }
+        .project-card:hover { transform:scale(1.05); box-shadow:0 0 40px rgba(255,235,59,0.6); }
+        .project-card img { width:100%; height:220px; object-fit:cover; transition:transform .6s; }
+        .project-card:hover img { transform:scale(1.15); }
+        .project-card h3 { margin:20px 0 12px; color:#ffeb3b; text-shadow:0 0 10px #ffeb3b; font-size:1.3rem; }
+        .project-card p { padding:0 25px 25px; font-size:1.05rem; color:#aaa; }
+
+        .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; margin-top:45px; }
+        .gallery-item { border-radius:18px; overflow:hidden; position:relative; border:1px solid rgba(0,255,255,0.3); box-shadow:0 0 25px rgba(0,255,255,0.2); transition:transform .3s, box-shadow .4s; }
+        .gallery-item:hover { transform:scale(1.05); box-shadow:0 0 40px rgba(255,235,59,0.6); }
+        .gallery-item img { width:100%; height:250px; object-fit:cover; transition:transform .6s; }
+        .gallery-item span { position:absolute; bottom:0; width:100%; background:rgba(0,0,0,0.6); color:#ffeb3b; padding:12px 0; font-weight:600; font-size:1rem; }
+
+        form { display:flex; flex-direction:column; gap:18px; max-width:550px; margin:0 auto; }
+        form input, form textarea { background:#111; color:#fff; padding:15px; border-radius:12px; border:1px solid rgba(0,255,255,0.3); outline:none; resize:none; font-size:1rem; }
+        form input:focus, form textarea:focus { box-shadow:0 0 15px #00ffff; }
+        form button { background:#00ffff; color:#000; padding:14px; border:none; border-radius:25px; cursor:pointer; transition:0.3s; font-weight:600; box-shadow:0 0 18px #00ffff; font-size:1.1rem; }
+        form button:hover { background:#ffeb3b; box-shadow:0 0 25px #ffeb3b; }
+
+        footer { background:#000; color:#ccc; text-align:center; padding:25px; border-top:1px solid rgba(0,255,255,0.3); margin-top:60px; box-shadow:0 -2px 20px rgba(0,255,255,0.2); font-size:1rem; }
+        footer p span { color:#00ffff; text-shadow:0 0 8px #00ffff; }
+
+        @media (max-width:768px) {
+            nav { flex-direction:column; }
+            .nav-links { margin-top:10px; flex-wrap:wrap; justify-content:center; }
+            .hero-text h2 { font-size:2.4rem; }
+            .hero-text p { font-size:1.1rem; }
+            body { font-size:17px; }
+        }
+
+        /* ---------- MUSIC BUTTON + POPUP (NEW) ---------- */
+        #musicBtn {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: linear-gradient(180deg,#00ffff,#06d6d6);
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0,255,255,0.18), 0 2px 8px rgba(0,0,0,0.6);
+            z-index: 1200;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        #musicBtn:hover { transform: scale(1.06); box-shadow: 0 12px 40px rgba(0,255,255,0.24); }
+
+        .player-popup {
+            position: fixed;
+            right: 22px;
+            bottom: 92px;
+            width: 340px;
+            max-width: calc(100% - 44px);
+            background: linear-gradient(180deg, rgba(6,8,12,0.98), rgba(8,12,18,0.98));
+            border-radius: 14px;
+            padding: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 30px rgba(0,255,255,0.06);
+            border: 1px solid rgba(0,255,255,0.08);
+            z-index: 1195;
+            opacity: 0;
+            transform: translateY(18px) scale(.98);
+            transition: opacity .35s cubic-bezier(.2,.9,.3,1), transform .35s cubic-bezier(.2,.9,.3,1);
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .player-popup.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .player-top {
+            display:flex; gap:12px; align-items:center;
+        }
+        .player-cover {
+            width:64px; height:64px; border-radius:8px; object-fit:cover; flex-shrink:0;
+            box-shadow: 0 6px 24px rgba(0,255,255,0.06), inset 0 0 10px rgba(255,255,255,0.02);
+            transition: transform 0.6s linear;
+        }
+        .player-popup.playing .player-cover { transform: rotate(360deg); animation: spin 8s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+
+        .player-meta h4 { color: #ffeb3b; margin:0; font-size:1rem; text-shadow: 0 0 6px #ffeb3b; }
+        .player-meta p { color:#cfd8dc; margin:0; font-size:0.9rem; }
+
+        .controls {
+            display:flex; gap:8px; align-items:center; margin-top:8px;
+        }
+        .controls button {
+            background:transparent; color:#e6ffff; border:none; cursor:pointer; font-size:18px; padding:6px; border-radius:8px;
+            transition: transform .12s ease, color .12s ease, box-shadow .12s ease;
+        }
+        .controls button:hover { transform: translateY(-3px); color:#ffeb3b; text-shadow: 0 0 6px #ffeb3b; }
+
+        .progress-row { margin-top:10px; display:flex; gap:8px; align-items:center; }
+        .progress-row input[type="range"] { -webkit-appearance:none; appearance:none; height:6px; border-radius:6px; background: rgba(255,255,255,0.06); width:100%; }
+        .progress-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:14px; height:14px; border-radius:50%; background:#00ffff; box-shadow: 0 0 14px rgba(0,255,255,0.25); cursor:pointer; }
+        .time { font-size:0.85rem; color:#cfd8dc; width:56px; text-align:right; }
+
+        .volume-row { display:flex; gap:8px; align-items:center; margin-top:10px; }
+        .volume-row input[type="range"] { width:100%; }
+
+        /* Equalizer bars (visualizer) */
+        .visualizer {
+            display:flex; gap:6px; align-items:end; height:36px; margin-left:6px;
+        }
+        .bar {
+            width:6px; background: linear-gradient(180deg,#00ffff,#ffeb3b); border-radius:3px; height:6px; transition: height 0.08s linear;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5), 0 0 12px rgba(0,255,255,0.06) inset;
+        }
+
+        /* small screens */
+        @media (max-width:420px) {
+            .player-popup { right: 12px; left: 12px; width: auto; bottom: 82px; }
+            .player-cover { width:56px; height:56px; }
+            #musicBtn { width:50px; height:50px; bottom:16px; right:16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== ORIGINAL PAGE CONTENT (UNCHANGED) ========== -->
+    <header>
+        <nav>
+            <h1 class="logo">Kelas X <span>SMK Yadika Kalijati</span></h1>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Profil Kelas</a></li>
+                <li><a href="#projects">Kegiatan</a></li>
+                <li><a href="#gallery">Foto Kelas</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h2>Selamat Datang di <span>Kelas X SMK Yadika Kalijati</span></h2>
+            <p>Kelas penuh semangat, kompak, dan berprestasi!</p>
+            <button id="moreBtn">Lihat Profil Kelas</button>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Profil Kelas X</h2>
+        <img src="https://files.catbox.moe/tgvini.jpg" alt="Logo Kelas X" class="class-logo">
+        <p>
+            Kelas X SMK Yadika Kalijati adalah kelas penuh energi, kebersamaan, dan semangat belajar tinggi.
+            Kami saling mendukung untuk menjadi siswa yang berkompeten, kreatif, dan siap menghadapi masa depan.
+        </p>
+        <p>
+            Tidak hanya fokus di akademik, kami juga aktif di kegiatan seni, teknologi, dan sosial. 
+            Kelas X adalah tempat di mana persahabatan tumbuh dan semangat berprestasi menyala terang!
+        </p>
+        <p><strong>Motto Kelas:</strong> <span>“Bersama, Belajar, Berprestasi!”</span></p>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Kegiatan & Proyek Kelas X</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <img src="https://files.catbox.moe/43y5xe.jpg" alt="Proyek 1">
+                <h3>Proyek Teknologi</h3>
+                <p>Program Pembuatan SmartFarming & IoT IPAS.</p>
+            </div>
+            <div class="project-card">
+                <img src="https://picsum.photos/400/250?2" alt="Proyek 2">
+                <h3>Pentas Seni Sekolah</h3>
+                <p>Menampilkan kreativitas dan bakat seni siswa dalam acara tahunan sekolah.</p>
+            </div>
+            <div class="project-card">
+                <img src="https://picsum.photos/400/250?3" alt="Proyek 3">
+                <h3>Kegiatan Sosial</h3>
+                <p>Berpartisipasi dalam kegiatan peduli lingkungan dan bakti sosial di sekitar sekolah.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2>Foto Kelas X</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/250?4" alt="Foto 1">
+                <span>Foto Bersama di Sekolah</span>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/250?5" alt="Foto 2">
+                <span>Kegiatan di Lapangan</span>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/250?6" alt="Foto 3">
+                <span>Belajar Bersama</span>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/400/250?7" alt="Foto 4">
+                <span>Foto Kenangan Kelas</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="music" class="music">
+        <h2>Playlist — Musik Pilihan Kelas X</h2>
+        <p>Tekan sebuah lagu untuk mulai mendengarkan. Kontrol pemutar ada di pojok kanan bawah.</p>
+
+        <div class="music-list" id="musicList" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:18px;">
+            <div class="track" data-src="https://files.catbox.moe/68qyfb.mp3" data-title="DJ Sound 1" data-artist="Instrumental" data-cover="https://picsum.photos/200/200?music1" style="background:linear-gradient(135deg,#071021,#0b1016); padding:12px; border-radius:12px; display:flex; gap:12px; align-items:center; cursor:pointer;">
+                <img src="https://picsum.photos/200/200?music1" alt="cover" style="width:72px;height:72px;border-radius:8px;object-fit:cover">
+                <div style="text-align:left">
+                    <h4 style="color:#ffeb3b;margin:0 0 6px">DJ Sound 1</h4>
+                    <p style="color:#cfd8dc;margin:0">MEMBAKAR JIWA! </p>
+                </div>
+            </div>
+
+            <div class="track" data-src="https://files.catbox.moe/yj4pz1.mp3" data-title="DJ Sound 2" data-artist="Instrumental" data-cover="https://picsum.photos/200/200?music2" style="background:linear-gradient(135deg,#071021,#0b1016); padding:12px; border-radius:12px; display:flex; gap:12px; align-items:center; cursor:pointer;">
+                <img src="https://picsum.photos/200/200?music2" alt="cover" style="width:72px;height:72px;border-radius:8px;object-fit:cover">
+                <div style="text-align:left">
+                    <h4 style="color:#ffeb3b;margin:0 0 6px">DJ Sound 2</h4>
+                    <p style="color:#cfd8dc;margin:0">MEMBAKAR JIWA! </p>
+                </div>
+            </div>
+
+            <div class="track" data-src="https://files.catbox.moe/kmnlai.mp3" data-title="DJ Sound 3" data-artist="Instrumental" data-cover="https://picsum.photos/200/200?music3" style="background:linear-gradient(135deg,#071021,#0b1016); padding:12px; border-radius:12px; display:flex; gap:12px; align-items:center; cursor:pointer;">
+                <img src="https://picsum.photos/200/200?music3" alt="cover" style="width:72px;height:72px;border-radius:8px;object-fit:cover">
+                <div style="text-align:left">
+                    <h4 style="color:#ffeb3b;margin:0 0 6px">DJ Sound 3</h4>
+                    <p style="color:#cfd8dc;margin:0">MEMBAKAR JIWA! </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Kontak Kelas X</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Nama" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <textarea id="message" placeholder="Pesan untuk Kelas X..." required></textarea>
+            <button type="submit">Kirim Pesan</button>
+        </form>
+        <p style="margin-top:15px;color:#ffeb3b;">
+            Hubungi juga lewat:
+            <a href="mailto:kelasxyadikakalijati@gmail.com" style="color:#00ffff;text-decoration:none;">Email</a> |
+            <a href="https://wa.me/6281234567890" target="_blank" style="color:#00ffff;text-decoration:none;">WhatsApp</a>
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 <span>Kelas X | SMK Yadika Kalijati</span> | Dibuat dengan semangat oleh Alfin 💫</p>
+    </footer>
+
+    <!-- ========== MUSIC BUTTON + PLAYER POPUP (ADDED) ========== -->
+    <button id="musicBtn" aria-label="Tampilkan pemutar musik">🎵</button>
+
+    <div class="player-popup" id="playerPopup" aria-hidden="true">
+        <div class="player-top" style="padding:8px;">
+            <img id="ppCover" class="player-cover" src="https://picsum.photos/200/200?music" alt="cover">
+            <div class="player-meta" style="flex:1;">
+                <h4 id="ppTitle">Tidak ada lagu diputar</h4>
+                <p id="ppArtist">—</p>
+
+                <div class="controls" style="align-items:center;">
+                    <button id="ppPrev" title="Sebelumnya">⏮</button>
+                    <button id="ppPlay" title="Play/Pause">▶️</button>
+                    <button id="ppNext" title="Selanjutnya">⏭</button>
+
+                    <div class="visualizer" id="visualizer" aria-hidden="true" style="margin-left:auto;">
+                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-row" style="padding:10px;">
+            <input type="range" id="ppSeek" min="0" max="100" value="0" aria-label="progress">
+            <div class="time" id="ppTime">0:00 / 0:00</div>
+        </div>
+
+        <div class="volume-row" style="padding:0 10px 12px;">
+            <span style="color:#cfd8dc;">Volume</span>
+            <input type="range" id="ppVolume" min="0" max="1" step="0.01" value="0.75" aria-label="volume">
+        </div>
+    </div>
+
+    <!-- Hidden audio element (we control it via JS + WebAudio for visualizer) -->
+    <audio id="mainAudio" crossorigin="anonymous"></audio>
+
+    <script>
+    /* ========== Keep original small interactions ========== */
+    document.getElementById("moreBtn").addEventListener("click", () => {
+        document.querySelector("#about").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+        const phone = "6287825814455";
+        const text = `Halo Kelas X SMK Yadika Kalijati! 👋%0ASaya: *${name}*%0AEmail: ${email}%0APesan:%0A${message}`;
+        window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+        e.target.reset();
+    });
+
+    /* ========== PLAYLIST (from the track list shown) ========== */
+    const trackEls = Array.from(document.querySelectorAll('.track'));
+    const playlist = trackEls.map(t => ({
+        src: t.dataset.src,
+        title: t.dataset.title,
+        artist: t.dataset.artist,
+        cover: t.dataset.cover
+    }));
+
+    // If you want to add your own mp3s, replace or add URLs to this array:
+    // const playlist = [{src:'https://...', title:'...', artist:'...', cover:'...'}, ...];
+
+    let currentIndex = 0;
+    const audioEl = document.getElementById('mainAudio');
+    const ppTitle = document.getElementById('ppTitle');
+    const ppArtist = document.getElementById('ppArtist');
+    const ppCover = document.getElementById('ppCover');
+    const ppPlay = document.getElementById('ppPlay');
+    const ppPrev = document.getElementById('ppPrev');
+    const ppNext = document.getElementById('ppNext');
+    const ppSeek = document.getElementById('ppSeek');
+    const ppTime = document.getElementById('ppTime');
+    const ppVolume = document.getElementById('ppVolume');
+    const playerPopup = document.getElementById('playerPopup');
+    const musicBtn = document.getElementById('musicBtn');
+    const visualizer = document.getElementById('visualizer');
+    const playerRoot = document.getElementById('playerPopup');
+
+    // Load initial track visuals (no autoplay)
+    function loadTrack(i) {
+        if (!playlist.length) return;
+        currentIndex = (i + playlist.length) % playlist.length;
+        const t = playlist[currentIndex];
+        audioEl.src = t.src;
+        ppTitle.textContent = t.title;
+        ppArtist.textContent = t.artist;
+        ppCover.src = t.cover || 'https://picsum.photos/200/200?music';
+        ppSeek.value = 0;
+        ppTime.textContent = '0:00 / 0:00';
+    }
+    loadTrack(0);
+
+    // Click tracks in list to load & play
+    trackEls.forEach((el, idx) => {
+        el.addEventListener('click', () => {
+            loadTrack(idx);
+            playAudio();
+            // show popup
+            showPopup(true);
+        });
+    });
+
+    // Show/hide popup
+    function showPopup(forceShow = false) {
+        const isShown = playerPopup.classList.contains('show');
+        if (forceShow === true || !isShown) {
+            playerPopup.classList.add('show');
+            playerPopup.setAttribute('aria-hidden','false');
+            musicBtn.setAttribute('aria-pressed','true');
+        } else {
+            playerPopup.classList.remove('show');
+            playerPopup.setAttribute('aria-hidden','true');
+            musicBtn.setAttribute('aria-pressed','false');
+        }
+    }
+    musicBtn.addEventListener('click', () => showPopup());
+
+    // Play / Pause / Prev / Next
+    function playAudio() {
+        audioEl.play().then(() => {
+            ppPlay.textContent = '⏸';
+            playerRoot.classList.add('playing');
+        }).catch((err) => {
+            // autoplay may be blocked — still update UI
+            ppPlay.textContent = '▶️';
+            playerRoot.classList.remove('playing');
+            console.warn('play() failed:', err);
+        });
+    }
+    function pauseAudio() {
+        audioEl.pause();
+        ppPlay.textContent = '▶️';
+        playerRoot.classList.remove('playing');
+    }
+
+    ppPlay.addEventListener('click', () => {
+        if (!audioEl.src) loadTrack(0);
+        if (audioEl.paused) playAudio(); else pauseAudio();
+    });
+    ppPrev.addEventListener('click', () => {
+        loadTrack(currentIndex - 1);
+        playAudio();
+    });
+    ppNext.addEventListener('click', () => {
+        loadTrack(currentIndex + 1);
+        playAudio();
+    });
+
+    // Update progress/time
+    audioEl.addEventListener('loadedmetadata', () => {
+        updateTimeDisplay();
+    });
+    audioEl.addEventListener('timeupdate', () => {
+        if (audioEl.duration) {
+            const percent = (audioEl.currentTime / audioEl.duration) * 100;
+            ppSeek.value = percent;
+            updateTimeDisplay();
+        }
+    });
+    function updateTimeDisplay() {
+        const cur = formatTime(audioEl.currentTime || 0);
+        const dur = formatTime(audioEl.duration || 0);
+        ppTime.textContent = `${cur} / ${dur}`;
+    }
+    function formatTime(sec) {
+        if (!sec || isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+    }
+    ppSeek.addEventListener('input', () => {
+        if (!audioEl.duration) return;
+        const val = ppSeek.value;
+        audioEl.currentTime = (val / 100) * audioEl.duration;
+    });
+    ppVolume.addEventListener('input', () => {
+        audioEl.volume = ppVolume.value;
+    });
+    audioEl.volume = ppVolume.value;
+
+    // Auto-next when ended
+    audioEl.addEventListener('ended', () => {
+        loadTrack(currentIndex + 1);
+        playAudio();
+    });
+
+    // Allow keyboard Space to toggle when not focusing inputs
+    window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !(document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+            e.preventDefault();
+            if (audioEl.paused) playAudio(); else pauseAudio();
+        }
+    });
+
+    /* ========== Web Audio API Visualizer (equalizer bars) ========== */
+    let audioCtx, analyser, sourceNode, dataArray;
+    function initVisualizer() {
+        try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            const bufferLength = analyser.frequencyBinCount;
+            dataArray = new Uint8Array(bufferLength);
+            sourceNode = audioCtx.createMediaElementSource(audioEl);
+            sourceNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            renderFrame();
+        } catch (e) {
+            console.warn('WebAudio init failed', e);
+        }
+    }
+
+    // Render visualizer by sampling frequency data and mapping to bars
+    const bars = Array.from(document.querySelectorAll('.bar'));
+    function renderFrame() {
+        if (!analyser) {
+            // simple fallback animation
+            bars.forEach((b, i) => {
+                const h = 6 + Math.random() * 28;
+                b.style.height = h + 'px';
+            });
+            requestAnimationFrame(renderFrame);
+            return;
+        }
+        analyser.getByteFrequencyData(dataArray);
+        // pick some frequency bins for each bar
+        const step = Math.floor(dataArray.length / bars.length);
+        bars.forEach((b, i) => {
+            const start = i * step;
+            let sum = 0;
+            for (let j = 0; j < step; j++) sum += dataArray[start + j] || 0;
+            const avg = sum / step;
+            const height = Math.max(6, (avg / 255) * 36); // scale to px
+            b.style.height = height + 'px';
+        });
+        requestAnimationFrame(renderFrame);
+    }
+
+    // Initialize visualizer on first user interaction (resume audio context policy)
+    function ensureAudioContext() {
+        if (!audioCtx) initVisualizer();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    // Resume audio context and try to play when user explicitly opens popup or clicks play
+    musicBtn.addEventListener('click', () => {
+        ensureAudioContext();
+    });
+    playerPopup.addEventListener('click', () => {
+        ensureAudioContext();
+    });
+    ppPlay.addEventListener('click', () => ensureAudioContext());
+
+    // Initialize context but don't auto-play (must be initiated by user)
+    // initVisualizer(); // lazy-init on interaction
+
+    /* ========== Hook up playlist default + click from visible list ========== */
+    // If playlist built from DOM is empty, provide fallback single track
+    if (!playlist.length) {
+        playlist.push({
+            src: 'https://files.catbox.moe/i6zjwv.jpg',
+            title: 'Sample Track',
+            artist: 'Instrumental',
+            cover: 'https://picsum.photos/200/200?music'
+        });
+        loadTrack(0);
+    }
+
+    // Expose a way to change track from JS if needed
+    function setTrackByIndex(i) { loadTrack(i); }
+
+    /* ========== Small UX: close popup when clicking outside ========== */
+    document.addEventListener('click', (e) => {
+        const inside = playerPopup.contains(e.target) || musicBtn.contains(e.target);
+        if (!inside && playerPopup.classList.contains('show')) {
+            playerPopup.classList.remove('show');
+            playerPopup.setAttribute('aria-hidden','true');
+            musicBtn.setAttribute('aria-pressed','false');
+        }
+    });
+
+    // On first user gesture on page, enable visualizer initialization readiness
+    ['click','touchstart','keydown'].forEach(evt => {
+        window.addEventListener(evt, function one() {
+            // lazy init to allow visualizer creation on user gesture
+            if (!audioCtx) {
+                try {
+                    // create but suspend until actual play/resume
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    audioCtx.suspend();
+                } catch(e) { /* ignore */ }
+            }
+            window.removeEventListener(evt, one);
+        });
+    });
+
+    // ensure accessible focus outline for keyboard users
+    musicBtn.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') showPopup(true);
+    });
+
+    // Make playlist clickable by keyboard (for accessibility)
+    trackEls.forEach((el, idx) => {
+        el.tabIndex = 0;
+        el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+                loadTrack(idx);
+                playAudio();
+                showPopup(true);
+            }
+        });
+    });
+
+    </script>
+</body>
+</html>
